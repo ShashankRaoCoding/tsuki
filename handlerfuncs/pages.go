@@ -15,5 +15,5 @@ func init() {
 
 func indexHandler(w http.ResponseWriter, r *http.Request) {
 	// serve the index.html file
-	kumo.ServeFromEmbed(w, r, globals.FS, "static/index.html", nil)
+	kumo.ServeFromEmbed(w, r, globals.FS, "static/pages/index.html", nil)
 }

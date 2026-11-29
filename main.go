@@ -4,7 +4,8 @@ import (
 	"embed"
 	"fmt"
 	"github.com/ShashankRaoCoding/kumo"
-	"github.com/ShashankRaoCoding/tsuki/globals"
+	"github.com/ShashankRaoCoding/tsuki/globals/net"
+	"github.com/ShashankRaoCoding/tsuki/globals/fs"
 	"log"
 	_ "github.com/ShashankRaoCoding/tsuki/handlerfuncs"
 	"path/filepath"
@@ -14,14 +15,14 @@ import (
 var FS embed.FS
 
 func init() {
-	globals.FS = FS
+	fs.FS = FS
 }
 
 func main() {
 	var err error
 
 	// create kumo
-	dbPath := fmt.Sprintf("%s/.tsuki.db", filepath.Dir(globals.BINARYPATH))
+	dbPath := fmt.Sprintf("%s/.tsuki.db", filepath.Dir(fs.BINARYPATH))
 	s, err := kumo.New(
 		kumo.WithDBPath(dbPath),
 	)
@@ -29,16 +30,10 @@ func main() {
 		log.Println(err.Error())
 	}
 
-	// initialise database
-	err = initialiseDBSchema(s.DB)
-	if err != nil {
-		log.Println(err.Error())
-	}
-
 	// start kumo
 	log.Println(s.Listener.Addr())
 
-	s.Paths = globals.PATHS
+	s.Paths = net.PATHS
 
 	s.Start()
 

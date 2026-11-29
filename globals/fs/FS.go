@@ -1,4 +1,4 @@
-package globals 
+package fs 
 
 import "embed" 
 
