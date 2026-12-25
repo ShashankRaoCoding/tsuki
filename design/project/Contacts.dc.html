@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki contacts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="Main.dc.html" style="padding: 11px 18px; color: #b3bbca">Overview</a>
+<a href="Notes.dc.html" style="padding: 11px 18px; color: #b3bbca">Notes</a>
+<a href="Emails.dc.html" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="Finance.dc.html" style="padding: 11px 18px; color: #b3bbca">Finance</a>
+<a href="Contacts.dc.html" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Contacts</a>
+<a href="NewTab.dc.html" aria-label="New tab" style="width: 44px; height: 44px; display: grid; place-items: center; color: #b3bbca; font-size: 22px">+</a>
+</nav>
+
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+<section aria-labelledby="c-list" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h1 id="c-list" style="margin: 0; font-size: 24px; font-weight: 700">Contacts</h1>
+<button onClick="{{ add }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">Add contact</button>
+</div>
+<input type="search" aria-label="Find someone" placeholder="Name, email or tag" value="{{ query }}" onChange="{{ setQuery }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit">
+<div role="group" aria-label="Filter by tag" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tags }}" as="tag" hint-placeholder-count="4">
+<button onClick="{{ tag.pick }}" aria-pressed="{{ tag.on }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; color: #e6e8ee; background: {{ tag.bg }}">{{ tag.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ gone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 8px; background: #252c3a"><span style="min-width: 0; overflow-wrap: anywhere">{{ goneText }}</span><button onClick="{{ undo }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee; color: #ecdca6">Undo</button></div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 4px; margin: 0 -14px">
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+<button onClick="{{ row.pick }}" aria-pressed="{{ row.on }}" style="display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; text-align: left; padding: 10px 14px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ row.bg }}">
+<span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 50%; background: #3d4a66; display: grid; place-items: center; font-size: 13px; font-weight: 700">{{ row.initials }}</span>
+<span style="min-width: 0">{{ row.name }}<br><span style="font-size: 13px; color: #b3bbca">{{ row.tag }}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 12px 14px; color: #b3bbca">Nobody matches. Clear the search or choose All.</p>
+</sc-if>
+</div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #2d3443">
+<h2 style="margin: 0 0 6px; font-size: 16px; font-weight: 700">Upcoming birthdays</h2>
+<sc-for list="{{ birthdays }}" as="b" hint-placeholder-count="2">
+<p style="margin: 0; padding: 5px 0; display: flex; justify-content: space-between; gap: 12px"><span>{{ b.name }}</span><span style="color: #ecdca6">{{ b.when }}</span></p>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #9aa3b5">Sample data</p>
+</section>
+
+<section aria-label="Contact details" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ has }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span role="status" style="flex: 1 1 160px; color: #9aa3b5">{{ status }}</span>
+<button onClick="{{ copyEmail }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Copy email</button>
+<button onClick="{{ remove }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Delete</button>
+</div>
+<input type="text" aria-label="Name" placeholder="Name" value="{{ c.name }}" onChange="{{ set.name }}" style="box-sizing: border-box; width: 100%; padding: 6px 0 16px; border: 0; border-bottom: 1px solid #2d3443; background: transparent; color: #e6e8ee; font: inherit; font-size: 28px; font-weight: 700">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">Email
+<input type="email" placeholder="name@example.com" value="{{ c.email }}" onChange="{{ set.email }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">Phone
+<input type="tel" placeholder="Number" value="{{ c.phone }}" onChange="{{ set.phone }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">Birthday
+<input type="text" placeholder="29 December" value="{{ c.birthday }}" onChange="{{ set.birthday }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">Tag
+<input type="text" placeholder="None" value="{{ c.tag }}" onChange="{{ set.tag }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></label>
+</div>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; color: #b3bbca">About
+<textarea placeholder="Anything worth remembering" value="{{ c.about }}" onChange="{{ set.about }}" style="flex: 1; min-height: 240px; box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #465067; border-radius: 6px; resize: none; background: #11141b; color: #e6e8ee; font: inherit; font-size: 16px; line-height: 1.6"></textarea></label>
+</sc-if>
+<sc-if value="{{ hasNot }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #b3bbca">No contacts yet. Add someone to start.</p>
+</sc-if>
+</section>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = {
+sel: 1, next: 6, query: '', tag: 'All', gone: null, status: 'Saved',
+people: [
+{ id: 1, name: 'Maya Lindqvist', email: 'maya@example.com', phone: '', birthday: '29 December', tag: 'Course', about: 'Working on the poster together. Prefers email to calls.' },
+{ id: 2, name: 'Tom Okafor', email: 'tom@example.com', phone: '', birthday: '3 June', tag: 'Game night', about: 'Usually free on Saturdays. Has the spare dice.' },
+{ id: 3, name: 'Rina Patel', email: 'rina@example.com', phone: '', birthday: '', tag: 'Lab', about: 'Showing me round on the lab visit.' },
+{ id: 4, name: 'Elias Brandt', email: 'elias@example.com', phone: '', birthday: '11 September', tag: 'Game night', about: '' },
+{ id: 5, name: 'Noor Haddad', email: 'noor@example.com', phone: '', birthday: '16 January', tag: 'Course', about: 'Shares lecture recordings.' }
+]
+};
+}
+edit(k, v) { this.setState((s) => ({ status: 'Saved just now', people: s.people.map((p) => p.id === s.sel ? Object.assign({}, p, { [k]: v }) : p) })); }
+days(text) {
+if (!/^\s*\d{1,2}\s+[A-Za-z]{3,}\s*$/.test(text)) return null;
+const now = Date.UTC(2026, 11, 24);
+for (const y of [2026, 2027]) { const d = new Date(text + ' ' + y + ' UTC').getTime(); if (isNaN(d)) return null; if (d >= now) return Math.round((d - now) / 864e5); }
+return null;
+}
+renderVals() {
+const s = this.state, c = s.people.find((p) => p.id === s.sel), q = s.query.trim().toLowerCase(), names = ['All'], set = {};
+s.people.forEach((p) => { const t = p.tag.trim(); if (t && names.indexOf(t) < 0) names.push(t); });
+const active = names.indexOf(s.tag) < 0 ? 'All' : s.tag;
+const shown = s.people.filter((p) => (active === 'All' || p.tag.trim() === active) && (!q || (p.name + ' ' + p.email + ' ' + p.tag).toLowerCase().indexOf(q) >= 0)).sort((a, b) => (a.name || '~').localeCompare(b.name || '~'));
+['name', 'email', 'phone', 'birthday', 'tag', 'about'].forEach((k) => { set[k] = (e) => this.edit(k, e.target.value); });
+return {
+query: s.query, setQuery: (e) => this.setState({ query: e.target.value }),
+tags: names.map((t) => ({ label: t, on: t === active, bg: t === active ? '#2f394d' : 'transparent', pick: () => this.setState({ tag: t }) })),
+rows: shown.map((p) => ({ name: p.name || 'No name', tag: p.tag || 'No tag', initials: p.name.trim().split(/\s+/).map((w) => w.charAt(0)).slice(0, 2).join('').toUpperCase(), on: p.id === s.sel, bg: p.id === s.sel ? '#2f394d' : 'transparent', pick: () => this.setState({ sel: p.id, status: 'Saved' }) })),
+none: !shown.length && s.people.length > 0, has: !!c, hasNot: !c, c: c || {}, set: set, status: s.status,
+birthdays: s.people.map((p) => ({ name: p.name, d: this.days(p.birthday) })).filter((p) => p.d !== null && p.d <= 60).sort((a, b) => a.d - b.d).map((p) => ({ name: p.name, when: p.d === 0 ? 'Today' : p.d === 1 ? 'Tomorrow' : 'In ' + p.d + ' days' })),
+add: () => this.setState((st) => ({ people: st.people.concat([{ id: st.next, name: '', email: '', phone: '', birthday: '', tag: '', about: '' }]), sel: st.next, next: st.next + 1, query: '', tag: 'All', status: 'New contact' })),
+copyEmail: () => { if (!c.email) { this.setState({ status: 'No email to copy' }); return; } const done = (t) => () => this.setState({ status: t }); if (navigator.clipboard) navigator.clipboard.writeText(c.email).then(done('Email copied'), done('Could not copy')); else done('Could not copy')(); },
+remove: () => this.setState((st) => { const i = st.people.findIndex((p) => p.id === st.sel), left = st.people.filter((p) => p.id !== st.sel), n = left[Math.min(i, left.length - 1)]; return { people: left, gone: { p: st.people[i], i: i }, sel: n ? n.id : 0 }; }),
+gone: !!s.gone, goneText: s.gone ? (s.gone.p.name || 'Contact') + ' deleted' : '',
+undo: () => this.setState((st) => { const l = st.people.slice(); l.splice(st.gone.i, 0, st.gone.p); return { people: l, sel: st.gone.p.id, gone: null }; })
+};
+}
+}
+</script>
+</body>
+</html>

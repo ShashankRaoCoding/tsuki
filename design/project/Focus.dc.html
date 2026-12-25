@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki overview, one type at a time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="#overview" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Overview</a>
+<a href="#note" style="padding: 11px 18px; color: #b3bbca">Regulatory networks, lecture 6</a>
+<button aria-label="New tab" style="width: 44px; height: 44px; border: 0; background: transparent; color: #b3bbca; font-size: 22px">+</button>
+</nav>
+
+<main id="overview" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+
+<div style="flex: 1 1 270px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700">Thursday 24 December</h1>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<button onClick="{{ notes.pick }}" aria-pressed="{{ notes.on }}" style="text-align: left; padding: 14px 18px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ notes.bg }}"><strong style="font-size: 18px">Notes</strong><br><span style="color: #b3bbca">Last edited 21:18</span></button>
+<button onClick="{{ emails.pick }}" aria-pressed="{{ emails.on }}" style="text-align: left; padding: 14px 18px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ emails.bg }}"><strong style="font-size: 18px">Emails</strong><br><span style="color: #ecdca6">2 unread</span></button>
+<button onClick="{{ finance.pick }}" aria-pressed="{{ finance.on }}" style="text-align: left; padding: 14px 18px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ finance.bg }}"><strong style="font-size: 18px">Finance</strong><br><span style="color: #b3bbca">£320.22 spent in December</span></button>
+<button onClick="{{ contacts.pick }}" aria-pressed="{{ contacts.on }}" style="text-align: left; padding: 14px 18px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ contacts.bg }}"><strong style="font-size: 18px">Contacts</strong><br><span style="color: #b3bbca">Maya's birthday, 29 Dec</span></button>
+</div>
+<p style="margin: 0; padding: 0 18px; font-size: 13px; color: #9aa3b5">Sample data</p>
+</div>
+
+<div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 24px 28px 28px">
+
+<sc-if value="{{ notes.on }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="c-notes" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<h2 id="c-notes" style="margin: 0; font-size: 24px; font-weight: 700; flex: 1 1 120px">Notes</h2>
+<input type="search" aria-label="Search notes" placeholder="Search titles and text" style="flex: 0 1 280px; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit">
+<button style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">New note</button>
+</div>
+<a href="#note" style="display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-radius: 8px; background: #252c3a">
+<span style="font-size: 13px; color: #ecdca6">Continue writing, edited 21:18</span>
+<strong style="font-size: 20px">Regulatory networks, lecture 6</strong>
+<span style="color: #b3bbca; max-width: 68ch">Feed-forward loops filter out short pulses: the target only switches on if the input lasts long enough for</span>
+</a>
+<div style="display: flex; flex-direction: column">
+<a href="#note" style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #2d3443"><span>Questions for the lab visit<br><span style="color: #9aa3b5">Which sequencing runs are shared between groups?</span></span><span style="color: #9aa3b5; white-space: nowrap">Yesterday</span></a>
+<a href="#note" style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #2d3443"><span>One-shot: the lighthouse keeper<br><span style="color: #9aa3b5">The lamp has been lit every night, though nobody lives there.</span></span><span style="color: #9aa3b5; white-space: nowrap">22 Dec</span></a>
+<a href="#note" style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid #2d3443"><span>Reading list<br><span style="color: #9aa3b5">Three papers to finish before term starts.</span></span><span style="color: #9aa3b5; white-space: nowrap">19 Dec</span></a>
+<a href="#note" style="display: flex; justify-content: space-between; gap: 24px; padding: 14px 0 0"><span>Poster layout ideas<br><span style="color: #9aa3b5">One large figure in the middle, methods down the side.</span></span><span style="color: #9aa3b5; white-space: nowrap">15 Dec</span></a>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ emails.on }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="c-emails" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<h2 id="c-emails" style="margin: 0; font-size: 24px; font-weight: 700; flex: 1 1 120px">Emails</h2>
+<input type="search" aria-label="Search emails" placeholder="Search emails" style="flex: 0 1 280px; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit">
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Refresh</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column">
+<a href="#email" aria-current="true" style="padding: 12px 14px; border-radius: 8px; background: #252c3a"><span style="display: flex; justify-content: space-between; gap: 12px"><strong style="color: #ecdca6">Maya Lindqvist</strong><span style="font-size: 13px; color: #b3bbca">20:52</span></span><span style="color: #b3bbca">Draft figures for the poster</span></a>
+<a href="#email" style="padding: 12px 14px; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><strong style="color: #ecdca6">University Library</strong><span style="font-size: 13px; color: #9aa3b5">16:05</span></span><span style="color: #b3bbca">Your reservation is ready to collect</span></a>
+<a href="#email" style="padding: 12px 14px; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Tom Okafor</span><span style="font-size: 13px; color: #9aa3b5">11:30</span></span><span style="color: #b3bbca">Re: game night</span></a>
+<a href="#email" style="padding: 12px 14px"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Rina Patel</span><span style="font-size: 13px; color: #9aa3b5">Yesterday</span></span><span style="color: #b3bbca">Lab visit, where to meet</span></a>
+</div>
+<article style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h3 style="margin: 8px 0 0; font-size: 20px; line-height: 1.3">Draft figures for the poster</h3>
+<p style="margin: 0; color: #9aa3b5">Maya Lindqvist, 20:52</p>
+<p style="margin: 0; max-width: 60ch">Hi, two versions of the main figure are attached. The second has larger labels, which I think will read better from a distance. Tell me which you prefer and I'll finish the rest to match.</p>
+<p style="margin: 0; color: #b3bbca">2 attachments</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">Reply</button>
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Mark as unread</button>
+</div>
+</article>
+</div>
+<p style="margin: 0; font-size: 13px; color: #9aa3b5">Fetched at 22:41. Emails are loaded live and not saved.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ finance.on }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="c-finance" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<h2 id="c-finance" style="margin: 0; font-size: 24px; font-weight: 700; flex: 1 1 120px">Finance</h2>
+<input type="search" aria-label="Filter transactions" placeholder="Filter transactions" style="flex: 0 1 280px; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit">
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Refresh</button>
+</div>
+<p style="margin: 0"><strong style="font-size: 36px; line-height: 1.2">£320.22</strong> <span style="color: #b3bbca">spent in December</span></p>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 80px; gap: 10px 16px; align-items: center">
+<span>Groceries</span><span aria-hidden="true" style="height: 14px; width: 100%; border-radius: 3px; background: #ecdca6"></span><span style="text-align: right; font-family: 'IBM Plex Mono', monospace">142.60</span>
+<span>Transport</span><span aria-hidden="true" style="height: 14px; width: 62%; border-radius: 3px; background: #ecdca6"></span><span style="text-align: right; font-family: 'IBM Plex Mono', monospace">88.40</span>
+<span>Eating out</span><span aria-hidden="true" style="height: 14px; width: 43%; border-radius: 3px; background: #ecdca6"></span><span style="text-align: right; font-family: 'IBM Plex Mono', monospace">61.25</span>
+<span>Subscriptions</span><span aria-hidden="true" style="height: 14px; width: 19.6%; border-radius: 3px; background: #ecdca6"></span><span style="text-align: right; font-family: 'IBM Plex Mono', monospace">27.97</span>
+</div>
+<div style="overflow-x: auto">
+<table class="tx" aria-label="Recent transactions" style="width: 100%; min-width: 440px; text-align: left">
+<thead>
+<tr><th scope="col" style="width: 34%; padding: 10px 0; font-weight: 500; color: #9aa3b5; border-bottom: 1px solid #465067">Recent</th><th scope="col" style="width: 26%; padding: 10px 0; font-weight: 500; color: #9aa3b5; border-bottom: 1px solid #465067">Category</th><th scope="col" style="width: 20%; padding: 10px 0; font-weight: 500; color: #9aa3b5; border-bottom: 1px solid #465067">Date</th><th scope="col" style="width: 20%; padding: 10px 0; text-align: right; font-weight: 500; color: #9aa3b5; border-bottom: 1px solid #465067">Amount, £</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="padding: 12px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Corner grocer</th><td style="padding: 12px 0; color: #b3bbca; border-bottom: 1px solid #2d3443">Groceries</td><td style="padding: 12px 0; color: #b3bbca; border-bottom: 1px solid #2d3443">Today</td><td style="padding: 12px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−12.40</td></tr>
+<tr><th scope="row" style="padding: 12px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Train ticket</th><td style="padding: 12px 0; color: #b3bbca; border-bottom: 1px solid #2d3443">Transport</td><td style="padding: 12px 0; color: #b3bbca; border-bottom: 1px solid #2d3443">Yesterday</td><td style="padding: 12px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−31.70</td></tr>
+<tr><th scope="row" style="padding: 12px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Noodle bar</th><td style="padding: 12px 0; color: #b3bbca; border-bottom: 1px solid #2d3443">Eating out</td><td style="padding: 12px 0; color: #b3bbca; border-bottom: 1px solid #2d3443">22 Dec</td><td style="padding: 12px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−14.50</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #9aa3b5">Fetched at 22:41. Transactions are loaded live and not saved.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ contacts.on }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="c-contacts" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<h2 id="c-contacts" style="margin: 0; font-size: 24px; font-weight: 700; flex: 1 1 120px">Contacts</h2>
+<input type="search" aria-label="Find someone" placeholder="Name, email or tag" style="flex: 0 1 280px; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit">
+<button style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">Add contact</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column">
+<a href="#contact" aria-current="true" style="padding: 12px 14px; border-radius: 8px; background: #252c3a"><strong>Maya Lindqvist</strong><br><span style="color: #b3bbca">Course</span></a>
+<a href="#contact" style="padding: 12px 14px; border-bottom: 1px solid #2d3443">Tom Okafor<br><span style="color: #9aa3b5">Game night</span></a>
+<a href="#contact" style="padding: 12px 14px; border-bottom: 1px solid #2d3443">Rina Patel<br><span style="color: #9aa3b5">Lab</span></a>
+<a href="#contact" style="padding: 12px 14px; border-bottom: 1px solid #2d3443">Elias Brandt<br><span style="color: #9aa3b5">Game night</span></a>
+<a href="#contact" style="padding: 12px 14px">Noor Haddad<br><span style="color: #9aa3b5">Course</span></a>
+</div>
+<article style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<h3 style="margin: 8px 0 0; font-size: 20px; line-height: 1.3">Maya Lindqvist</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px 16px">
+<dt style="color: #9aa3b5">Email</dt><dd style="margin: 0; overflow-wrap: anywhere">maya@example.com</dd>
+<dt style="color: #9aa3b5">Birthday</dt><dd style="margin: 0; color: #ecdca6">29 December, in 5 days</dd>
+<dt style="color: #9aa3b5">Tag</dt><dd style="margin: 0">Course</dd>
+<dt style="color: #9aa3b5">About</dt><dd style="margin: 0">Working on the poster together. Prefers email to calls.</dd>
+</dl>
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Edit contact</button>
+</article>
+</div>
+</section>
+</sc-if>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":820}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { view: 'notes' }; }
+renderVals() {
+const out = {};
+['notes', 'emails', 'finance', 'contacts'].forEach((id) => {
+const on = this.state.view === id;
+out[id] = { on: on, bg: on ? '#2f394d' : 'transparent', pick: () => this.setState({ view: id }) };
+});
+return out;
+}
+}
+</script>
+</body>
+</html>

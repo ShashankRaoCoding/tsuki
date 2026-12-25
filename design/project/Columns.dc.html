@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki overview, columns</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="#overview" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Overview</a>
+<a href="#notes" style="padding: 11px 18px; color: #b3bbca">Notes</a>
+<a href="#emails" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="#finance" style="padding: 11px 18px; color: #b3bbca">Finance</a>
+<a href="#contacts" style="padding: 11px 18px; color: #b3bbca">Contacts</a>
+<button aria-label="New tab" style="width: 44px; height: 44px; border: 0; background: transparent; color: #b3bbca; font-size: 22px">+</button>
+</nav>
+
+<main id="overview">
+<header style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 20px 24px; border-bottom: 1px solid #2d3443">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700">Thursday 24 December</h1>
+<p style="margin: 0; color: #9aa3b5">Sample data</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1px; background: #2d3443; border-bottom: 1px solid #2d3443">
+
+<section id="notes" aria-labelledby="b-notes" style="background: #11141b; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="b-notes" style="margin: 0; font-size: 20px; font-weight: 700">Notes</h2>
+<kbd aria-label="Shortcut 1" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #b3bbca; padding: 2px 8px; border-radius: 4px; background: #232936">1</kbd>
+</div>
+<input type="text" aria-label="Jot a note" placeholder="Jot a note, Enter to save" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #1a1f2a; color: #e6e8ee; font: inherit">
+<div style="display: flex; flex-direction: column">
+<a href="#note" style="padding: 11px 0; border-bottom: 1px solid #2d3443"><strong>Regulatory networks, lecture 6</strong><br><span style="font-size: 13px; color: #9aa3b5">Today 21:18</span></a>
+<a href="#note" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Questions for the lab visit<br><span style="font-size: 13px; color: #9aa3b5">Yesterday</span></a>
+<a href="#note" style="padding: 11px 0; border-bottom: 1px solid #2d3443">One-shot: the lighthouse keeper<br><span style="font-size: 13px; color: #9aa3b5">22 Dec</span></a>
+<a href="#note" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Reading list<br><span style="font-size: 13px; color: #9aa3b5">19 Dec</span></a>
+<a href="#note" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Regulatory networks, lecture 5<br><span style="font-size: 13px; color: #9aa3b5">17 Dec</span></a>
+<a href="#note" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Poster layout ideas<br><span style="font-size: 13px; color: #9aa3b5">15 Dec</span></a>
+<a href="#note" style="padding: 11px 0 0">Packing list<br><span style="font-size: 13px; color: #9aa3b5">12 Dec</span></a>
+</div>
+</section>
+
+<section id="emails" aria-labelledby="b-emails" style="background: #11141b; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="b-emails" style="margin: 0; font-size: 20px; font-weight: 700">Emails <span style="font-weight: 400; font-size: 15px; color: #ecdca6">2 unread</span></h2>
+<kbd aria-label="Shortcut 2" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #b3bbca; padding: 2px 8px; border-radius: 4px; background: #232936">2</kbd>
+</div>
+<input type="search" aria-label="Search emails" placeholder="Search emails" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #1a1f2a; color: #e6e8ee; font: inherit">
+<div style="display: flex; flex-direction: column">
+<a href="#email" style="padding: 11px 0; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><strong style="color: #ecdca6">Maya Lindqvist</strong><span style="font-size: 13px; color: #9aa3b5">20:52</span></span><span style="color: #b3bbca">Draft figures for the poster, two versions attached</span></a>
+<a href="#email" style="padding: 11px 0; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><strong style="color: #ecdca6">University Library</strong><span style="font-size: 13px; color: #9aa3b5">16:05</span></span><span style="color: #b3bbca">Your reservation is ready to collect</span></a>
+<a href="#email" style="padding: 11px 0; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Tom Okafor</span><span style="font-size: 13px; color: #9aa3b5">11:30</span></span><span style="color: #b3bbca">Re: game night, Saturday works for me</span></a>
+<a href="#email" style="padding: 11px 0; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Rina Patel</span><span style="font-size: 13px; color: #9aa3b5">Yesterday</span></span><span style="color: #b3bbca">Lab visit, where to meet</span></a>
+<a href="#email" style="padding: 11px 0 0"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Train bookings</span><span style="font-size: 13px; color: #9aa3b5">Yesterday</span></span><span style="color: #b3bbca">Your ticket and receipt</span></a>
+</div>
+<p style="margin: auto 0 0; font-size: 13px; color: #9aa3b5">Live, fetched at 22:41</p>
+</section>
+
+<section id="finance" aria-labelledby="b-finance" style="background: #11141b; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="b-finance" style="margin: 0; font-size: 20px; font-weight: 700">Finance</h2>
+<kbd aria-label="Shortcut 3" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #b3bbca; padding: 2px 8px; border-radius: 4px; background: #232936">3</kbd>
+</div>
+<input type="search" aria-label="Filter transactions" placeholder="Filter transactions" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #1a1f2a; color: #e6e8ee; font: inherit">
+<p style="margin: 4px 0 0"><strong style="font-size: 26px; line-height: 1.2">£320.22</strong> <span style="color: #b3bbca">spent in December</span></p>
+<table class="tx" aria-label="December spending by category" style="width: 100%; text-align: left">
+<tbody>
+<tr><th scope="row" style="width: 60%; padding: 5px 0; font-weight: 400; color: #b3bbca">Groceries</th><td style="width: 40%; padding: 5px 0; text-align: right; font-family: 'IBM Plex Mono', monospace">142.60</td></tr>
+<tr><th scope="row" style="padding: 5px 0; font-weight: 400; color: #b3bbca">Transport</th><td style="padding: 5px 0; text-align: right; font-family: 'IBM Plex Mono', monospace">88.40</td></tr>
+<tr><th scope="row" style="padding: 5px 0; font-weight: 400; color: #b3bbca">Eating out</th><td style="padding: 5px 0; text-align: right; font-family: 'IBM Plex Mono', monospace">61.25</td></tr>
+<tr><th scope="row" style="padding: 5px 0; font-weight: 400; color: #b3bbca">Subscriptions</th><td style="padding: 5px 0; text-align: right; font-family: 'IBM Plex Mono', monospace">27.97</td></tr>
+</tbody>
+</table>
+<h3 style="margin: 6px 0 -8px; font-size: 15px; font-weight: 700">Recent</h3>
+<table class="tx" aria-label="Recent transactions" style="width: 100%; text-align: left">
+<tbody>
+<tr><th scope="row" style="width: 44%; padding: 10px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Corner grocer</th><td style="width: 28%; padding: 10px 0; font-size: 13px; color: #9aa3b5; border-bottom: 1px solid #2d3443">Today</td><td style="width: 28%; padding: 10px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−12.40</td></tr>
+<tr><th scope="row" style="padding: 10px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Train ticket</th><td style="padding: 10px 0; font-size: 13px; color: #9aa3b5; border-bottom: 1px solid #2d3443">Yesterday</td><td style="padding: 10px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−31.70</td></tr>
+<tr><th scope="row" style="padding: 10px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Noodle bar</th><td style="padding: 10px 0; font-size: 13px; color: #9aa3b5; border-bottom: 1px solid #2d3443">22 Dec</td><td style="padding: 10px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−14.50</td></tr>
+</tbody>
+</table>
+<p style="margin: auto 0 0; font-size: 13px; color: #9aa3b5">Live, fetched at 22:41</p>
+</section>
+
+<section id="contacts" aria-labelledby="b-contacts" style="background: #11141b; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 id="b-contacts" style="margin: 0; font-size: 20px; font-weight: 700">Contacts</h2>
+<kbd aria-label="Shortcut 4" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #b3bbca; padding: 2px 8px; border-radius: 4px; background: #232936">4</kbd>
+</div>
+<input type="search" aria-label="Find or add someone" placeholder="Find or add someone" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #1a1f2a; color: #e6e8ee; font: inherit">
+<div style="display: flex; flex-direction: column">
+<a href="#contact" style="padding: 11px 0; border-bottom: 1px solid #2d3443"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Maya Lindqvist</span><span style="font-size: 13px; color: #ecdca6">Birthday 29 Dec</span></span><span style="font-size: 13px; color: #9aa3b5">Course</span></a>
+<a href="#contact" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Tom Okafor<br><span style="font-size: 13px; color: #9aa3b5">Game night</span></a>
+<a href="#contact" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Rina Patel<br><span style="font-size: 13px; color: #9aa3b5">Lab</span></a>
+<a href="#contact" style="padding: 11px 0; border-bottom: 1px solid #2d3443">Elias Brandt<br><span style="font-size: 13px; color: #9aa3b5">Game night</span></a>
+<a href="#contact" style="padding: 11px 0 0">Noor Haddad<br><span style="font-size: 13px; color: #9aa3b5">Course</span></a>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":820}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

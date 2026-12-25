@@ -1,0 +1,19 @@
+{{define "head"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{{.Title}} · Tsuki</title>
+<link rel="icon" href="/static/moon.svg">
+<link rel="stylesheet" href="/static/app.css">
+{{end}}
+
+{{define "nav"}}
+<nav class="tabs" aria-label="Pages">
+<img src="/static/moon.svg" alt="" width="24" height="24">
+<a href="/" {{if eq .Nav "overview"}}aria-current="page"{{end}}>Overview</a>
+<a href="/notes" {{if eq .Nav "notes"}}aria-current="page"{{end}}>Notes</a>
+<form method="post" action="/lock"><button class="quiet">Lock</button></form>
+</nav>
+{{end}}

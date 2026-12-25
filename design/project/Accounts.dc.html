@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki accounts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="Main.dc.html" style="padding: 11px 18px; color: #b3bbca">Overview</a>
+<a href="Notes.dc.html" style="padding: 11px 18px; color: #b3bbca">Notes</a>
+<a href="Emails.dc.html" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="Finance.dc.html" style="padding: 11px 18px; color: #b3bbca">Finance</a>
+<a href="Contacts.dc.html" style="padding: 11px 18px; color: #b3bbca">Contacts</a>
+<a href="Accounts.dc.html" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Accounts</a>
+<a href="NewTab.dc.html" aria-label="New tab" style="width: 44px; height: 44px; display: grid; place-items: center; color: #b3bbca; font-size: 22px">+</a>
+</nav>
+
+<main style="max-width: 960px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div><h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Accounts</h1>
+<p style="margin: 6px 0 0; color: #b3bbca">Where Emails and Finance get their data.</p></div>
+<a href="SignIn.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee; box-sizing: border-box; display: grid; place-items: center">Lock Tsuki</a>
+</header>
+<sc-for list="{{ accounts }}" as="a" hint-placeholder-count="2">
+<section aria-label="{{ a.name }}" style="background: #1a1f2a; border-radius: 10px; padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<div style="flex: 1 1 220px"><h2 style="margin: 0; font-size: 20px; font-weight: 700">{{ a.name }}</h2><span role="status" style="color: {{ a.ink }}">{{ a.status }}</span></div>
+<sc-if value="{{ a.on }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ a.fetch }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Fetch now</button>
+<button onClick="{{ a.flip }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Disconnect</button>
+</sc-if>
+</div>
+<sc-if value="{{ a.off }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">{{ a.idLabel }}
+<input type="text" autocomplete="off" placeholder="{{ a.idHint }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">{{ a.keyLabel }}
+<input type="password" autocomplete="off" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></label>
+</div>
+<div><button onClick="{{ a.flip }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">Connect</button></div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px 28px; padding-top: 18px; border-top: 1px solid #2d3443">
+<div role="group" aria-label="Sign-in details" style="display: flex; flex-direction: column; gap: 8px"><strong>Sign-in details</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ a.keep }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; color: #e6e8ee; background: {{ o.bg }}">{{ o.label }}</button></sc-for></div>
+<span style="font-size: 13px; color: #b3bbca">{{ a.keepNote }}</span></div>
+<div role="group" aria-label="Fetch new data" style="display: flex; flex-direction: column; gap: 8px"><strong>Fetch new data</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ a.every }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; color: #e6e8ee; background: {{ o.bg }}">{{ o.label }}</button></sc-for></div></div>
+</div>
+</section>
+</sc-for>
+<p style="margin: 0; font-size: 13px; color: #9aa3b5">Emails and transactions are loaded live and not saved. Sample data.</p>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { list: [
+{ name: 'Email', who: 'sam@example.com', on: true, at: '22:41', keep: 'Keep encrypted', every: '15 minutes', idLabel: 'Email address', idHint: 'name@example.com', keyLabel: 'App password' },
+{ name: 'Bank', who: 'Current account', on: true, at: '22:41', keep: 'Ask each time', every: 'Only on refresh', idLabel: 'Account name', idHint: 'Current account', keyLabel: 'Access token' }
+] };
+}
+patch(i, p) { this.setState((s) => ({ list: s.list.map((a, n) => n === i ? Object.assign({}, a, p) : a) })); }
+renderVals() {
+const opts = (i, key, all) => all.map((l) => { const on = this.state.list[i][key] === l; return { label: l, on: on, bg: on ? '#2f394d' : 'transparent', pick: () => this.patch(i, { [key]: l }) }; });
+return { accounts: this.state.list.map((a, i) => ({
+name: a.name, on: a.on, off: !a.on, ink: a.on ? '#b3bbca' : '#ecdca6',
+status: a.on ? a.who + ', fetched ' + (a.at === 'now' ? 'just now' : 'at ' + a.at) : 'Not connected',
+idLabel: a.idLabel, idHint: a.idHint, keyLabel: a.keyLabel,
+fetch: () => this.patch(i, { at: 'now' }), flip: () => this.patch(i, { on: !a.on, at: 'now' }),
+keep: opts(i, 'keep', ['Ask each time', 'Keep encrypted']), every: opts(i, 'every', ['Only on refresh', '15 minutes', 'Hourly']),
+keepNote: a.keep === 'Keep encrypted' ? 'Saved on this computer and unlocked when you sign in.' : 'Never saved. You enter them again each time Tsuki starts.'
+})) };
+}
+}
+</script>
+</body>
+</html>

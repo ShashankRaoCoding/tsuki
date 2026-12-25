@@ -1,0 +1,22 @@
+{{define "unlock"}}{{template "head" .}}
+</head>
+<body>
+<main class="unlock">
+<form method="post" action="/unlock">
+<img src="/static/moon.svg" alt="" width="64" height="64">
+{{if .First}}
+<div><h1>Set a password</h1>
+<p>It encrypts your notes on this computer. <strong>There is no way to reset it</strong>, so keep a copy somewhere safe.</p></div>
+{{else}}
+<div><h1>Unlock Tsuki</h1>
+<p>Your notes stay encrypted until you sign in.</p></div>
+{{end}}
+{{with .Problem}}<p class="problem" role="alert">{{.}}</p>{{end}}
+<label>Password <input type="password" name="password" required autofocus {{if .First}}minlength="8" autocomplete="new-password"{{else}}autocomplete="current-password"{{end}}></label>
+{{if .First}}<label>Password again <input type="password" name="again" required autocomplete="new-password"></label>{{end}}
+<button class="gold">{{if .First}}Set password{{else}}Unlock{{end}}</button>
+</form>
+</main>
+</body>
+</html>
+{{end}}

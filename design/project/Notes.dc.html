@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki notes</title>
+<script src="./support.js"></script>
+<script src="/_blob/68291861dec9e36e2228bee8cf9d87c1"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#9aa3b5}
+.cm-task{color-scheme:dark}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="Main.dc.html" style="padding: 11px 18px; color: #b3bbca">Overview</a>
+<a href="Notes.dc.html" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Notes</a>
+<a href="Emails.dc.html" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="Finance.dc.html" style="padding: 11px 18px; color: #b3bbca">Finance</a>
+<a href="Contacts.dc.html" style="padding: 11px 18px; color: #b3bbca">Contacts</a>
+<a href="NewTab.dc.html" aria-label="New tab" style="width: 44px; height: 44px; display: grid; place-items: center; color: #b3bbca; font-size: 22px">+</a>
+</nav>
+
+<main id="notes" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+
+<section aria-labelledby="n-list" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h1 id="n-list" style="margin: 0; font-size: 24px; font-weight: 700">Notes</h1>
+<button onClick="{{ addNote }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">New note</button>
+</div>
+<input type="search" aria-label="Search notes" placeholder="Search titles and text" value="{{ query }}" onChange="{{ setQuery }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit">
+<div role="group" aria-label="Filter by tag" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tags }}" as="tag" hint-placeholder-count="4">
+<button onClick="{{ tag.pick }}" aria-pressed="{{ tag.on }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; color: #e6e8ee; background: {{ tag.bg }}">{{ tag.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ gone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 8px; background: #252c3a"><span style="min-width: 0; overflow-wrap: anywhere">{{ goneText }}</span><button onClick="{{ undo }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee; color: #ecdca6">Undo</button></div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 4px; margin: 0 -14px">
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="6">
+<button onClick="{{ row.pick }}" aria-pressed="{{ row.on }}" style="display: flex; flex-direction: column; gap: 2px; width: 100%; box-sizing: border-box; text-align: left; padding: 12px 14px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ row.bg }}">
+<span style="font-weight: 500">{{ row.title }}</span>
+<span style="font-size: 13px; color: #b3bbca">{{ row.meta }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 12px 14px; color: #b3bbca">No notes match. Clear the search or choose All.</p>
+</sc-if>
+</div>
+<p style="margin: auto 0 0; font-size: 13px; color: #9aa3b5">Sample data</p>
+</section>
+
+<section aria-label="Editor" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 20px 28px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="flex: 1 1 160px; color: #9aa3b5">{{ status }}</span>
+<button onClick="{{ togglePin }}" aria-pressed="{{ pinned }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">{{ pinLabel }}</button>
+<button onClick="{{ remove }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Delete</button>
+</div>
+<input type="text" aria-label="Title" placeholder="Title" value="{{ title }}" onChange="{{ setTitle }}" style="box-sizing: border-box; width: 100%; padding: 6px 0; border: 0; background: transparent; color: #e6e8ee; font: inherit; font-size: 28px; font-weight: 700">
+<label style="display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #2d3443; color: #9aa3b5">Tag
+<input type="text" placeholder="None" value="{{ tagText }}" onChange="{{ setTag }}" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 0; background: transparent; color: #ecdca6; font: inherit"></label>
+<div ref="{{ docRef }}" style="flex: 1; min-height: 460px; min-width: 0"></div>
+<p style="margin: 0; font-size: 13px; color: #9aa3b5">{{ words }}</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = {
+sel: 1, query: '', tag: 'All', next: 7, gone: null,
+notes: [
+{ id: 1, title: 'Regulatory networks, lecture 6', tag: 'Course', when: 'Today 21:18', pin: true, body: '## Feed-forward loops\n\nFeed-forward loops filter out short pulses: the target only switches on if the input lasts long enough for the middle gene to build up.\n\n- **Coherent:** both paths push the target the same way\n- **Incoherent:** the paths oppose, which gives a pulse\n\n## To check\n\n- [ ] Redraw the coherent case from memory\n- [ ] Find the worked example from the slides' },
+{ id: 2, title: 'Questions for the lab visit', tag: 'Lab', when: 'Yesterday', pin: false, body: '- Which sequencing runs are shared between groups?\n- Who looks after the analysis server?\n- What does a normal week look like?' },
+{ id: 3, title: 'One-shot: the lighthouse keeper', tag: 'Games', when: '22 Dec', pin: false, body: 'The lamp has been lit every night, though nobody lives there.\n\n## Opening\n\nThe party arrives by boat at dusk.' },
+{ id: 4, title: 'Reading list', tag: '', when: '19 Dec', pin: false, body: 'Three papers to finish before term starts.' },
+{ id: 5, title: 'Regulatory networks, lecture 5', tag: 'Course', when: '17 Dec', pin: false, body: '## Autoregulation\n\nNegative autoregulation speeds up the response and reduces variation between cells.' },
+{ id: 6, title: 'Poster layout ideas', tag: 'Course', when: '15 Dec', pin: false, body: 'One large figure in the middle, methods down the side.' }
+]
+};
+this.docRef = (el) => {
+if (this.ed) { this.ed.destroy(); this.ed = null; }
+this.doc = el;
+if (el) this.mount();
+};
+}
+mount() {
+if (!this.doc || this.ed) return;
+if (!window.TsukiEditor) { setTimeout(() => this.mount(), 50); return; }
+this.ed = window.TsukiEditor.create(this.doc, (text) => this.edit({ body: text, when: 'Just now' }));
+this.openId = null;
+this.load();
+}
+componentDidUpdate() { this.load(); }
+load() {
+if (!this.ed || this.openId === this.state.sel) return;
+this.openId = this.state.sel;
+this.ed.open(this.state.notes.find((n) => n.id === this.state.sel).body);
+}
+edit(patch) {
+this.setState((s) => ({ notes: s.notes.map((n) => n.id === s.sel ? Object.assign({}, n, patch) : n) }));
+}
+renderVals() {
+const s = this.state;
+const plain = (m) => m.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^\s*[-*+] \[[ xX]\]/gm, '').replace(/[*_~`#>]/g, '');
+const cur = s.notes.find((n) => n.id === s.sel);
+const q = s.query.trim().toLowerCase();
+const names = ['All'];
+s.notes.forEach((n) => { const t = n.tag.trim(); if (t && names.indexOf(t) < 0) names.push(t); });
+const active = names.indexOf(s.tag) < 0 ? 'All' : s.tag;
+const shown = s.notes.filter((n) => (active === 'All' || n.tag.trim() === active) && (!q || (n.title + ' ' + plain(n.body)).toLowerCase().indexOf(q) >= 0));
+const sorted = shown.filter((n) => n.pin).concat(shown.filter((n) => !n.pin));
+const count = plain(cur.body).split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+return {
+query: s.query,
+setQuery: (e) => this.setState({ query: e.target.value }),
+tags: names.map((t) => ({ label: t, on: t === active, bg: t === active ? '#2f394d' : 'transparent', pick: () => this.setState({ tag: t }) })),
+rows: sorted.map((n) => ({ title: n.title || 'Untitled', meta: (n.pin ? 'Pinned, ' : '') + n.when + (n.tag.trim() ? ', ' + n.tag.trim() : ''), on: n.id === s.sel, bg: n.id === s.sel ? '#2f394d' : 'transparent', pick: () => this.setState({ sel: n.id }) })),
+none: sorted.length === 0,
+addNote: () => this.setState((st) => ({ notes: [{ id: st.next, title: '', tag: '', when: 'Just now', pin: false, body: '' }].concat(st.notes), sel: st.next, next: st.next + 1, query: '', tag: 'All' })),
+status: 'Saved, ' + cur.when.charAt(0).toLowerCase() + cur.when.slice(1),
+remove: () => this.setState((st) => {
+const i = st.notes.findIndex((n) => n.id === st.sel), left = st.notes.filter((n) => n.id !== st.sel), gone = { n: st.notes[i], i: i };
+if (!left.length) return { notes: [{ id: st.next, title: '', tag: '', when: 'Just now', pin: false, body: '' }], sel: st.next, next: st.next + 1, gone: gone };
+return { notes: left, sel: left[Math.min(i, left.length - 1)].id, gone: gone };
+}),
+gone: !!s.gone,
+goneText: s.gone ? (s.gone.n.title || 'Untitled') + ' deleted' : '',
+undo: () => this.setState((st) => { const l = st.notes.slice(); l.splice(st.gone.i, 0, st.gone.n); return { notes: l, sel: st.gone.n.id, gone: null }; }),
+pinned: cur.pin,
+pinLabel: cur.pin ? 'Unpin' : 'Pin',
+togglePin: () => this.edit({ pin: !cur.pin }),
+title: cur.title,
+setTitle: (e) => this.edit({ title: e.target.value, when: 'Just now' }),
+tagText: cur.tag,
+setTag: (e) => this.edit({ tag: e.target.value, when: 'Just now' }),
+docRef: this.docRef,
+words: count + (count === 1 ? ' word' : ' words')
+};
+}
+}
+</script>
+</body>
+</html>

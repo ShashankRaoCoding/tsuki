@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki new tab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="Main.dc.html" style="padding: 11px 18px; color: #b3bbca">Overview</a>
+<a href="Notes.dc.html" style="padding: 11px 18px; color: #b3bbca">Notes</a>
+<a href="Emails.dc.html" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="Finance.dc.html" style="padding: 11px 18px; color: #b3bbca">Finance</a>
+<a href="Contacts.dc.html" style="padding: 11px 18px; color: #b3bbca">Contacts</a>
+<a href="NewTab.dc.html" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">New tab</a>
+</nav>
+
+<main style="max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: 88px 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Open in this tab</h1>
+<input type="search" aria-label="Find a page or action" placeholder="Find a page or action" value="{{ query }}" onChange="{{ setQuery }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit; height: 54px; font-size: 18px">
+<div style="background: #1a1f2a; border-radius: 10px; padding: 10px">
+<sc-for list="{{ items }}" as="i" hint-placeholder-count="5">
+<a href="{{ i.href }}" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding: 16px 18px; border-radius: 8px; background: {{ i.bg }}"><strong style="font-size: 18px">{{ i.name }}</strong><span style="color: #b3bbca">{{ i.about }}</span></a>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 16px 18px; color: #b3bbca">Nothing matches. Try notes, emails, finance, contacts or accounts.</p>
+</sc-if>
+</div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { query: '' }; }
+renderVals() {
+const q = this.state.query.trim().toLowerCase();
+const all = [['Overview', 'Everything at a glance', 'Main'], ['Notes', 'Write, tag and search', 'Notes'], ['Emails', 'Read and reply', 'Emails'], ['Finance', 'Spending by month and category', 'Finance'], ['Contacts', 'People and birthdays', 'Contacts'], ['Accounts', 'Connect email and bank, or lock Tsuki', 'Accounts']];
+const hit = all.filter((a) => !q || (a[0] + ' ' + a[1]).toLowerCase().indexOf(q) >= 0);
+return { query: this.state.query, setQuery: (e) => this.setState({ query: e.target.value }), none: !hit.length,
+items: hit.map((a, i) => ({ name: a[0], about: a[1], href: a[2] + '.dc.html', bg: q && i === 0 ? '#2f394d' : 'transparent' })) };
+}
+}
+</script>
+</body>
+</html>

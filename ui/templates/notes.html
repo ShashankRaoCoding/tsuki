@@ -1,0 +1,63 @@
+{{define "notes"}}{{template "head" .}}
+<script src="/static/htmx.min.js" defer></script>
+{{if .Note}}<script src="/static/editor.js" defer></script>
+<script src="/static/note.js" defer></script>{{end}}
+</head>
+<body>
+{{template "nav" .}}
+<main class="split">
+<section class="panel side" aria-labelledby="h-notes">
+<div class="row"><h1 id="h-notes">Notes</h1>
+<form method="post" action="/notes"><button class="gold">New note</button></form></div>
+<form id="search" action="/notes" role="search">
+<input type="search" name="q" value="{{.List.Query}}" aria-label="Search notes" placeholder="Search titles and text" autocomplete="off"
+ hx-get="/notes/list" hx-trigger="input changed delay:150ms" hx-target="#list" hx-include="#list">
+</form>
+{{with .Deleted}}
+<form class="undo" method="post" action="/notes/{{.ID}}/restore"><span role="status">{{.Name}} deleted</span><button>Undo</button></form>
+{{end}}
+<div id="list" hx-get="/notes/list" hx-trigger="saved from:body" hx-include="#search, #list">{{template "list" .List}}</div>
+</section>
+
+<section class="panel editor" aria-label="Note">
+{{with .Note}}
+<div class="row">
+<span id="status" class="muted" role="status">Saved, {{when .Updated}}</span>
+<form method="post" action="/notes/{{.ID}}/pin"><input type="hidden" name="pin" value="{{if .Pinned}}0{{else}}1{{end}}"><button>{{if .Pinned}}Unpin{{else}}Pin{{end}}</button></form>
+<form method="post" action="/notes/{{.ID}}/delete"><button>Delete</button></form>
+</div>
+<form id="note" action="/notes/{{.ID}}" autocomplete="off">
+<input class="title" type="text" name="title" value="{{.Title}}" aria-label="Title" placeholder="Title"{{if not (or .Title .Body)}} autofocus{{end}}>
+<label class="tag">Tag <input type="text" name="tag" value="{{.Tag}}" placeholder="None"></label>
+<textarea name="body" aria-label="Note text">
+{{.Body}}</textarea>
+</form>
+<p id="words" class="small muted">{{.Words}} {{if eq .Words 1}}word{{else}}words{{end}}</p>
+{{else}}
+<p>{{if .List.Any}}Choose a note from the list.{{else}}No notes yet. Press New note to start.{{end}}</p>
+{{end}}
+</section>
+</main>
+</body>
+</html>
+{{end}}
+
+{{define "list"}}{{$l := .}}
+<input type="hidden" name="tag" value="{{.Tag}}">
+<input type="hidden" name="selected" value="{{.Selected}}">
+{{if .Tags}}
+<div class="chips" role="group" aria-label="Filter by tag">
+<a href="{{.Link .Selected ""}}" {{if not .Tag}}aria-current="true"{{end}}>All</a>
+{{range .Tags}}<a href="{{$l.Link $l.Selected .}}" {{if eq . $l.Tag}}aria-current="true"{{end}}>{{.}}</a>
+{{end}}
+</div>
+{{end}}
+<div class="notes">
+{{range .Notes}}
+<a href="{{$l.Link .ID $l.Tag}}" {{if eq .ID $l.Selected}}aria-current="true"{{end}}><span>{{.Name}}</span>
+<span class="small">{{if .Pinned}}Pinned, {{end}}{{when .Updated}}{{with .Tag}}, {{.}}{{end}}</span></a>
+{{else}}
+{{if .Any}}<p>No notes match. Clear the search or choose All.</p>{{end}}
+{{end}}
+</div>
+{{end}}

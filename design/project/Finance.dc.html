@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki finance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="Main.dc.html" style="padding: 11px 18px; color: #b3bbca">Overview</a>
+<a href="Notes.dc.html" style="padding: 11px 18px; color: #b3bbca">Notes</a>
+<a href="Emails.dc.html" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="Finance.dc.html" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Finance</a>
+<a href="Contacts.dc.html" style="padding: 11px 18px; color: #b3bbca">Contacts</a>
+<a href="NewTab.dc.html" aria-label="New tab" style="width: 44px; height: 44px; display: grid; place-items: center; color: #b3bbca; font-size: 22px">+</a>
+</nav>
+
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+<section aria-labelledby="f-sum" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h1 id="f-sum" style="margin: 0; font-size: 24px; font-weight: 700">Finance</h1>
+<button onClick="{{ refresh }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Refresh</button>
+</div>
+<div role="group" aria-label="Month" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="2">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; color: #e6e8ee; background: {{ m.bg }}">{{ m.label }}</button>
+</sc-for>
+</div>
+<p style="margin: 4px 0 0"><strong style="font-size: 38px; line-height: 1.2">{{ total }}</strong><br><span style="color: #b3bbca">{{ compare }}</span></p>
+<h2 style="margin: 8px 0 -8px; font-size: 16px; font-weight: 700">Categories</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; margin: 0 -14px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="display: flex; flex-direction: column; gap: 8px; width: 100%; box-sizing: border-box; text-align: left; padding: 11px 14px 13px; border: 0; border-radius: 8px; color: #e6e8ee; background: {{ c.bg }}">
+<span style="display: flex; justify-content: space-between; width: 100%"><span>{{ c.name }}</span><span style="font-family: 'IBM Plex Mono', monospace">{{ c.sum }}</span></span>
+<span aria-hidden="true" style="display: block; width: {{ c.width }}; height: 8px; border-radius: 2px; background: #ecdca6"></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #b3bbca">Choose a category to filter the list. Choose it again to clear.</p>
+<p style="margin: auto 0 0; font-size: 13px; color: #9aa3b5">{{ fetched }}<br>Loaded live, not saved. Sample data.</p>
+</section>
+
+<section aria-labelledby="f-list" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #1a1f2a; border-radius: 10px; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<h2 id="f-list" style="margin: 0; flex: 1 1 180px; font-size: 20px; font-weight: 700">{{ listTitle }}</h2>
+<div style="flex: 0 1 300px; min-width: 0"><input type="search" aria-label="Search transactions" placeholder="Search transactions" value="{{ query }}" onChange="{{ setQuery }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit"></div>
+</div>
+<div style="overflow-x: auto">
+<table class="tx" aria-label="Transactions" style="width: 100%; min-width: 480px; text-align: left">
+<thead><tr>
+<th scope="col" style="width: 18%; padding: 0; border-bottom: 1px solid #465067; text-align: left"><button onClick="{{ byDate }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #b3bbca; font-weight: 500">Date{{ dateMark }}</button></th>
+<th scope="col" style="width: 38%; padding: 0; border-bottom: 1px solid #465067; text-align: left; font-weight: 500; color: #b3bbca">Description</th>
+<th scope="col" style="width: 24%; padding: 0; border-bottom: 1px solid #465067; text-align: left; font-weight: 500; color: #b3bbca">Category</th>
+<th scope="col" style="width: 20%; padding: 0; border-bottom: 1px solid #465067; text-align: right"><button onClick="{{ byAmount }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #b3bbca; font-weight: 500">Amount, £{{ amountMark }}</button></th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+<tr><td style="padding: 11px 0; border-bottom: 1px solid #2d3443; color: #b3bbca">{{ r.date }}</td><th scope="row" style="padding: 11px 0; border-bottom: 1px solid #2d3443; font-weight: 400">{{ r.name }}</th><td style="padding: 11px 0; border-bottom: 1px solid #2d3443; color: #b3bbca">{{ r.cat }}</td><td style="padding: 11px 0; border-bottom: 1px solid #2d3443; text-align: right; font-family: 'IBM Plex Mono', monospace">{{ r.amount }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #b3bbca">No transactions match. Clear the search or the category.</p>
+</sc-if>
+<p style="margin: auto 0 0; display: flex; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid #465067"><span style="color: #b3bbca">{{ count }}</span><strong style="font-family: 'IBM Plex Mono', monospace">{{ shownSum }}</strong></p>
+</section>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1180}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const G = 'Groceries', T = 'Transport', E = 'Eating out', S = 'Subscriptions';
+this.data = {
+December: [[24, 'Corner grocer', G, 1240], [23, 'Train ticket', T, 3170], [22, 'Noodle bar', E, 1450], [20, 'Supermarket', G, 3815], [18, 'Café', E, 675], [15, 'Supermarket', G, 2985], [13, 'Pizza place', E, 2400], [12, 'Train ticket', T, 3170], [9, 'Supermarket', G, 3470], [8, 'Film streaming', S, 1299], [6, 'Noodle bar', E, 1600], [5, 'Music streaming', S, 1199], [3, 'Supermarket', G, 2750], [2, 'Cloud storage', S, 299], [1, 'Bus pass', T, 2500]],
+November: [[28, 'Supermarket', G, 4120], [25, 'Café', E, 540], [21, 'Supermarket', G, 3365], [17, 'Train ticket', T, 3170], [14, 'Supermarket', G, 3890], [11, 'Noodle bar', E, 1450], [8, 'Film streaming', S, 1299], [6, 'Corner grocer', G, 985], [5, 'Music streaming', S, 1199], [2, 'Cloud storage', S, 299], [1, 'Bus pass', T, 2500]]
+};
+this.cats = [G, T, E, S];
+this.state = { month: 'December', cat: '', query: '', sort: 'date', up: false, fetched: 'Fetched at 22:41' };
+}
+renderVals() {
+const s = this.state, all = this.data[s.month], q = s.query.trim().toLowerCase();
+const sum = (l) => l.reduce((a, t) => a + t[3], 0), money = (p) => (p / 100).toFixed(2);
+const byCat = this.cats.map((c) => sum(all.filter((t) => t[2] === c))), max = Math.max.apply(null, byCat);
+const total = sum(all), other = s.month === 'December' ? 'November' : 'December', diff = total - sum(this.data[other]);
+const col = s.sort === 'date' ? 0 : 3;
+const rows = all.filter((t) => (!s.cat || t[2] === s.cat) && (!q || (t[1] + ' ' + t[2]).toLowerCase().indexOf(q) >= 0)).sort((a, b) => (s.up ? 1 : -1) * (a[col] - b[col]));
+const mark = (k) => s.sort === k ? (s.up ? ' ↑' : ' ↓') : '';
+const by = (k) => () => this.setState((st) => ({ sort: k, up: st.sort === k ? !st.up : false }));
+return {
+months: ['November', 'December'].map((m) => ({ label: m, on: s.month === m, bg: s.month === m ? '#2f394d' : 'transparent', pick: () => this.setState({ month: m }) })),
+total: '£' + money(total),
+compare: 'spent in ' + s.month + ', £' + money(Math.abs(diff)) + (diff >= 0 ? ' more' : ' less') + ' than ' + other,
+cats: this.cats.map((c, i) => ({ name: c, sum: money(byCat[i]), width: (byCat[i] / max * 100).toFixed(1) + '%', on: s.cat === c, bg: s.cat === c ? '#2f394d' : 'transparent', pick: () => this.setState({ cat: s.cat === c ? '' : c }) })),
+listTitle: s.cat ? s.cat + ', ' + s.month : 'All transactions, ' + s.month,
+query: s.query, setQuery: (e) => this.setState({ query: e.target.value }),
+rows: rows.map((t) => ({ date: t[0] + ' ' + s.month.slice(0, 3), name: t[1], cat: t[2], amount: '−' + money(t[3]) })),
+none: !rows.length, count: rows.length + (rows.length === 1 ? ' transaction' : ' transactions'), shownSum: '−' + money(sum(rows)),
+byDate: by('date'), byAmount: by('amount'), dateMark: mark('date'), amountMark: mark('amount'),
+fetched: s.fetched, refresh: () => this.setState({ fetched: 'Fetched just now' })
+};
+}
+}
+</script>
+</body>
+</html>

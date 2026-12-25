@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+
+<main style="min-height: 100vh; box-sizing: border-box; padding: 40px 24px; display: grid; place-items: center">
+<div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 22px">
+<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<div><h1 style="margin: 0 0 6px; font-size: 32px; line-height: 1.2; font-weight: 700">Unlock Tsuki</h1>
+<p style="margin: 0; color: #b3bbca">Your notes, contacts and saved account details stay encrypted until you sign in.</p></div>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #b3bbca">Password
+<input type="{{ kind }}" autocomplete="off" value="{{ text }}" onChange="{{ setText }}" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit; height: 50px; background: #1a1f2a"></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -14px 0; color: #b3bbca"><input type="checkbox" checked="{{ show }}" onChange="{{ toggle }}" style="width: 18px; height: 18px; margin: 0; color-scheme: dark; accent-color: #ecdca6">Show password</label>
+<a href="Main.dc.html" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700; display: grid; place-items: center; min-height: 50px">Unlock</a>
+</div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { text: '', show: false }; }
+renderVals() {
+const s = this.state;
+return { text: s.text, setText: (e) => this.setState({ text: e.target.value }), show: s.show, kind: s.show ? 'text' : 'password', toggle: () => this.setState({ show: !s.show }) };
+}
+}
+</script>
+</body>
+</html>

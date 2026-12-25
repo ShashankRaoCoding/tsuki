@@ -43,3 +43,16 @@
 
 
 
+
+# tsuki
+/tsuki
+/tsuki.exe
+ui/editor/node_modules/
+# data: never commit it
+*.db
+*.db-shm
+*.db-wal
+# *.json is ignored above, but these belong in the repo
+!ui/editor/package.json
+!ui/editor/package-lock.json
+!design/project/canvas.json

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsuki overview, panels</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#11141b}
+a{color:#e6e8ee;text-decoration:none}a:hover{color:#ecdca6}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#9aa3b5}
+.tx{border-collapse:separate;border-spacing:0;overflow:clip}
+.tx tbody tr:last-child td,.tx tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #11141b; color: #e6e8ee; font-family: 'Zen Kaku Gothic New', 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.45">
+
+<nav aria-label="Tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 24px; background: #0b0d12">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="margin-right: 12px"><path d="M15.5 2.8A9.6 9.6 0 1 0 21.4 15 8 8 0 0 1 15.5 2.8Z" fill="#ecdca6"></path></svg>
+<a href="Main.dc.html" aria-current="page" style="padding: 11px 18px; border-radius: 6px; background: #232936; font-weight: 700">Overview</a>
+<a href="Notes.dc.html" style="padding: 11px 18px; color: #b3bbca">Notes</a>
+<a href="Emails.dc.html" style="padding: 11px 18px; color: #b3bbca">Emails</a>
+<a href="Finance.dc.html" style="padding: 11px 18px; color: #b3bbca">Finance</a>
+<a href="Contacts.dc.html" style="padding: 11px 18px; color: #b3bbca">Contacts</a>
+<a href="NewTab.dc.html" aria-label="New tab" style="width: 44px; height: 44px; display: grid; place-items: center; color: #b3bbca; font-size: 22px">+</a>
+</nav>
+
+<main id="overview" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Thursday 24 December</h1>
+<p style="margin: 0; color: #9aa3b5">Sample data</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 20px">
+
+<section id="notes" aria-labelledby="h-notes" style="background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h2 id="h-notes" style="margin: 0; font-size: 20px; font-weight: 700">Notes</h2>
+<button style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #ecdca6; color: #1b1a12; font-weight: 700">New note</button>
+</div>
+<a href="Notes.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 8px; background: #252c3a">
+<span style="font-size: 13px; color: #ecdca6">Continue writing, edited 21:18</span>
+<strong style="font-size: 18px">Regulatory networks, lecture 6</strong>
+<span style="color: #b3bbca">Feed-forward loops filter out short pulses: the target only switches on if the input lasts long enough for</span>
+</a>
+<div style="display: flex; flex-direction: column">
+<a href="Notes.dc.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2d3443"><span>Questions for the lab visit</span><span style="color: #9aa3b5; white-space: nowrap">Yesterday</span></a>
+<a href="Notes.dc.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #2d3443"><span>One-shot: the lighthouse keeper</span><span style="color: #9aa3b5; white-space: nowrap">22 Dec</span></a>
+<a href="Notes.dc.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 0"><span>Reading list</span><span style="color: #9aa3b5; white-space: nowrap">19 Dec</span></a>
+</div>
+</section>
+
+<section id="emails" aria-labelledby="h-emails" style="background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h2 id="h-emails" style="margin: 0; font-size: 20px; font-weight: 700">Emails <span style="font-weight: 400; color: #9aa3b5">2 unread</span></h2>
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Refresh</button>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="Emails.dc.html" style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #2d3443">
+<span role="img" aria-label="Unread" style="width: 8px; height: 8px; border-radius: 50%; background: #ecdca6"></span><strong>Maya Lindqvist</strong><span style="font-size: 13px; color: #9aa3b5">20:52</span>
+<span></span><span style="grid-column: 2 / 4; color: #b3bbca">Draft figures for the poster, two versions attached</span></a>
+<a href="Emails.dc.html" style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #2d3443">
+<span role="img" aria-label="Unread" style="width: 8px; height: 8px; border-radius: 50%; background: #ecdca6"></span><strong>University Library</strong><span style="font-size: 13px; color: #9aa3b5">16:05</span>
+<span></span><span style="grid-column: 2 / 4; color: #b3bbca">Your reservation is ready to collect</span></a>
+<a href="Emails.dc.html" style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #2d3443">
+<span></span><span>Tom Okafor</span><span style="font-size: 13px; color: #9aa3b5">11:30</span>
+<span></span><span style="grid-column: 2 / 4; color: #b3bbca">Re: game night, Saturday works for me</span></a>
+</div>
+<p style="margin: auto 0 0; font-size: 13px; color: #9aa3b5">Fetched at 22:41. Emails are loaded live and not saved.</p>
+</section>
+
+<section id="finance" aria-labelledby="h-finance" style="background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h2 id="h-finance" style="margin: 0; font-size: 20px; font-weight: 700">Finance</h2>
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Refresh</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0"><strong style="font-size: 30px; line-height: 1.2">£320.22</strong> <span style="color: #b3bbca">spent in December</span></p>
+<div role="img" aria-label="Groceries £142.60, transport £88.40, eating out £61.25, subscriptions £27.97" style="display: flex; gap: 3px; height: 14px">
+<span style="flex: 142.6 1 0; background: #ecdca6; border-radius: 3px"></span><span style="flex: 88.4 1 0; background: #8fa9d8; border-radius: 3px"></span><span style="flex: 61.25 1 0; background: #5d75a6; border-radius: 3px"></span><span style="flex: 27.97 1 0; background: #465067; border-radius: 3px"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: #b3bbca">
+<span style="display: flex; align-items: center; gap: 6px"><i style="width: 9px; height: 9px; border-radius: 2px; background: #ecdca6"></i>Groceries £142.60</span>
+<span style="display: flex; align-items: center; gap: 6px"><i style="width: 9px; height: 9px; border-radius: 2px; background: #8fa9d8"></i>Transport £88.40</span>
+<span style="display: flex; align-items: center; gap: 6px"><i style="width: 9px; height: 9px; border-radius: 2px; background: #5d75a6"></i>Eating out £61.25</span>
+<span style="display: flex; align-items: center; gap: 6px"><i style="width: 9px; height: 9px; border-radius: 2px; background: #465067"></i>Subscriptions £27.97</span>
+</div>
+</div>
+<table class="tx" aria-label="Recent transactions" style="width: 100%; text-align: left">
+<tbody>
+<tr><th scope="row" style="width: 50%; padding: 10px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Corner grocer</th><td style="width: 25%; padding: 10px 0; color: #9aa3b5; border-bottom: 1px solid #2d3443">Today</td><td style="width: 25%; padding: 10px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−12.40</td></tr>
+<tr><th scope="row" style="padding: 10px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Train ticket</th><td style="padding: 10px 0; color: #9aa3b5; border-bottom: 1px solid #2d3443">Yesterday</td><td style="padding: 10px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−31.70</td></tr>
+<tr><th scope="row" style="padding: 10px 0; font-weight: 400; border-bottom: 1px solid #2d3443">Noodle bar</th><td style="padding: 10px 0; color: #9aa3b5; border-bottom: 1px solid #2d3443">22 Dec</td><td style="padding: 10px 0; text-align: right; font-family: 'IBM Plex Mono', monospace; border-bottom: 1px solid #2d3443">−14.50</td></tr>
+</tbody>
+</table>
+<p style="margin: auto 0 0; font-size: 13px; color: #9aa3b5">Fetched at 22:41. Transactions are loaded live and not saved.</p>
+</section>
+
+<section id="contacts" aria-labelledby="h-contacts" style="background: #1a1f2a; border-radius: 10px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h2 id="h-contacts" style="margin: 0; font-size: 20px; font-weight: 700">Contacts</h2>
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #465067; border-radius: 6px; background: transparent; color: #e6e8ee">Add contact</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #b3bbca">Find someone
+<input type="search" placeholder="Name, email or tag" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #465067; border-radius: 6px; background: #11141b; color: #e6e8ee; font: inherit; font-size: 15px"></label>
+<div style="display: flex; flex-direction: column">
+<a href="Contacts.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #2d3443"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 50%; background: #2f394d; display: grid; place-items: center; font-size: 13px; font-weight: 700">ML</span><span style="flex: 1; min-width: 0">Maya Lindqvist<br><span style="font-size: 13px; color: #9aa3b5">Course</span></span><span style="font-size: 13px; color: #ecdca6">Birthday 29 Dec</span></a>
+<a href="Contacts.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #2d3443"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 50%; background: #2f394d; display: grid; place-items: center; font-size: 13px; font-weight: 700">TO</span><span style="flex: 1; min-width: 0">Tom Okafor<br><span style="font-size: 13px; color: #9aa3b5">Game night</span></span></a>
+<a href="Contacts.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 10px 0 0"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 50%; background: #2f394d; display: grid; place-items: center; font-size: 13px; font-weight: 700">RP</span><span style="flex: 1; min-width: 0">Rina Patel<br><span style="font-size: 13px; color: #9aa3b5">Lab</span></span></a>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1090}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
